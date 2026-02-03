@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced Navbar Builder with Mobile Preview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3b82f6",
+                        "accent": "#10b981",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0c10",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        .preview-grid {
+            background-image: 
+                linear-gradient(to right, #1a1f26 1px, transparent 1px),
+                linear-gradient(to bottom, #1a1f26 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .live-sync-glow {
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.4) !important;
+        }
+        .sync-indicator {
+            position: relative;
+        }
+        .sync-indicator::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+        .mobile-frame {
+            width: 375px;
+            height: 667px;
+            border: 12px solid #1a1f26;
+            border-radius: 3rem;
+            position: relative;
+            background: #0a0c10;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .mobile-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background: #1a1f26;
+            border-bottom-left-radius: 1rem;
+            border-bottom-right-radius: 1rem;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-hidden h-screen flex flex-col">
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-6 py-3 bg-white dark:bg-[#0f1216] z-50">
+<div class="flex items-center gap-3">
+<div class="size-9 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">sync_alt</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-tight tracking-tight">Navbar Builder</h1>
+<div class="flex items-center gap-2">
+<span class="flex size-1.5 rounded-full bg-accent animate-pulse"></span>
+<p class="text-[10px] text-slate-500 font-mono uppercase tracking-widest">Mobile Preview Active</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-full">
+<span class="text-[11px] font-bold text-slate-400">AUTO-PREVIEW</span>
+<button class="relative inline-flex h-5 w-9 items-center rounded-full bg-accent transition-colors">
+<span class="inline-block h-3 w-3 translate-x-5 transform rounded-full bg-white transition"></span>
+</button>
+<span class="text-[11px] font-bold text-accent">ENABLED</span>
+</div>
+<div class="h-6 w-px bg-slate-200 dark:border-slate-800 mx-2"></div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-white text-sm font-bold hover:bg-accent/90 transition-all shadow-lg shadow-accent/20">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Quick Export</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<aside class="w-80 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1216] flex flex-col overflow-y-auto custom-scrollbar">
+<div class="p-5 border-b border-slate-200 dark:border-slate-800">
+<h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">reorder</span>
+                Navigation Icons
+            </h2>
+<div class="space-y-3">
+<div class="p-3 bg-slate-50 dark:bg-slate-900/40 border-2 border-primary/40 rounded-xl live-sync-glow sync-indicator">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-slate-500 text-sm">drag_indicator</span>
+<input class="bg-transparent border-none p-0 text-sm font-bold focus:ring-0 w-full" type="text" value="Home"/>
+<button class="text-slate-400 hover:text-red-500"><span class="material-symbols-outlined text-[16px]">close</span></button>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<input class="w-full bg-white dark:bg-[#1a1f26] border border-slate-200 dark:border-slate-700 rounded-md px-2 py-1 text-[10px] font-mono" type="text" value="lucide-home"/>
+<input class="w-full bg-white dark:bg-[#1a1f26] border border-slate-200 dark:border-slate-700 rounded-md px-2 py-1 text-[10px] font-mono" type="text" value="#home"/>
+</div>
+</div>
+<div class="p-3 bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-slate-500 text-sm">drag_indicator</span>
+<input class="bg-transparent border-none p-0 text-sm font-bold focus:ring-0 w-full" type="text" value="Explore"/>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<input class="w-full bg-white dark:bg-[#1a1f26] border border-slate-200 dark:border-slate-700 rounded-md px-2 py-1 text-[10px] font-mono" type="text" value="lucide-compass"/>
+<input class="w-full bg-white dark:bg-[#1a1f26] border border-slate-200 dark:border-slate-700 rounded-md px-2 py-1 text-[10px] font-mono" type="text" value="#explore"/>
+</div>
+</div>
+<button class="w-full py-2 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center gap-2 text-slate-500 hover:border-primary hover:text-primary transition-all text-sm font-medium">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Add Item
+                </button>
+</div>
+</div>
+<div class="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20">
+<h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">auto_awesome_motion</span>
+                Presets
+            </h2>
+<div class="space-y-4">
+<div class="space-y-2">
+<input class="w-full bg-white dark:bg-[#1a1f26] border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-primary/40 focus:border-primary/60 outline-none" placeholder="Preset name..." type="text"/>
+<button class="w-full flex items-center justify-center gap-2 py-2 px-4 bg-primary/10 hover:bg-primary/20 text-primary rounded-lg text-xs font-bold transition-all border border-primary/20">
+<span class="material-symbols-outlined text-[16px]">save</span>
+                        Save Current as Preset
+                    </button>
+</div>
+<div class="space-y-2 max-h-[200px] overflow-y-auto custom-scrollbar pr-1">
+<p class="text-[10px] font-bold text-slate-500 uppercase tracking-tighter mb-1">Saved Designs</p>
+<div class="group relative p-2 bg-white dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-lg hover:border-primary/40 transition-all">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-slate-400">dashboard</span>
+<span class="text-[11px] font-semibold truncate max-w-[120px]">Glass Pro</span>
+</div>
+<div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 hover:bg-primary/10 text-primary rounded" title="Load"><span class="material-symbols-outlined text-[16px]">download</span></button>
+<button class="p-1 hover:bg-red-500/10 text-red-500 rounded" title="Delete"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-5 space-y-6">
+<div>
+<h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Styling Engine</h2>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between mb-2">
+<label class="text-[11px] font-bold text-slate-500 uppercase">Width</label>
+<span class="text-[11px] font-mono text-primary">100%</span>
+</div>
+<input class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-2 bg-slate-50 dark:bg-slate-900/60 border border-primary/40 rounded-lg">
+<label class="text-[9px] font-bold text-slate-500 block mb-1 uppercase">Radius</label>
+<input class="w-full bg-transparent border-none p-0 text-xs font-mono focus:ring-0" type="text" value="24px"/>
+</div>
+<div class="p-2 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-lg">
+<label class="text-[9px] font-bold text-slate-500 block mb-1 uppercase">Blur</label>
+<input class="w-full bg-transparent border-none p-0 text-xs font-mono focus:ring-0" type="text" value="12px"/>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 border border-slate-200 dark:border-slate-800 hover:border-red-400/50 hover:bg-red-400/5 dark:hover:bg-red-400/10 text-slate-500 hover:text-red-500 rounded-xl transition-all group">
+<span class="material-symbols-outlined text-[18px] group-hover:rotate-180 transition-transform duration-500">history</span>
+<span class="text-xs font-bold uppercase tracking-wide">Reset to Default</span>
+</button>
+</div>
+</div>
+</aside>
+<section class="flex-1 bg-slate-50 dark:bg-background-dark relative flex flex-col overflow-hidden">
+<div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#0f1216]/80 backdrop-blur-md z-10">
+<div class="flex items-center gap-4">
+<h3 class="text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">visibility</span>
+                    Real-Time Preview
+                </h3>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 bg-slate-200 dark:bg-slate-800 p-1 rounded-xl">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-[11px] font-bold text-primary transition-all">
+<span class="material-symbols-outlined text-[18px]">smartphone</span>
+                        MOBILE
+                    </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 text-[11px] font-bold transition-all">
+<span class="material-symbols-outlined text-[18px]">desktop_windows</span>
+                        DESKTOP
+                    </button>
+</div>
+<div class="h-5 w-px bg-slate-300 dark:bg-slate-700 mx-1"></div>
+<button class="p-1.5 text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+</div>
+<div class="flex-1 preview-grid flex flex-col items-center justify-center p-8 relative overflow-y-auto">
+<div class="absolute top-8 left-1/2 -translate-x-1/2 z-20">
+<div class="bg-primary/90 text-white px-4 py-2 rounded-full shadow-2xl flex items-center gap-2 backdrop-blur-md border border-white/20">
+<span class="material-symbols-outlined text-[16px] animate-spin">sync</span>
+<span class="text-[11px] font-bold uppercase tracking-wider">Live Sync Engaged</span>
+</div>
+</div>
+<div class="mobile-frame flex flex-col transition-all duration-500">
+<div class="h-10 w-full flex items-center justify-between px-8 text-[10px] text-white/40 font-bold pt-4">
+<span>9:41</span>
+<div class="flex gap-1.5">
+<span class="material-symbols-outlined text-[12px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[12px]">wifi</span>
+<span class="material-symbols-outlined text-[12px]">battery_full</span>
+</div>
+</div>
+<div class="flex-1 p-6 space-y-4 opacity-20">
+<div class="h-32 bg-slate-800 rounded-2xl w-full"></div>
+<div class="h-4 bg-slate-800 rounded w-3/4"></div>
+<div class="h-4 bg-slate-800 rounded w-1/2"></div>
+<div class="grid grid-cols-2 gap-4">
+<div class="h-20 bg-slate-800 rounded-xl"></div>
+<div class="h-20 bg-slate-800 rounded-xl"></div>
+</div>
+</div>
+<div class="p-4 pb-10 bg-gradient-to-t from-black to-transparent">
+<div class="w-full bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[24px] p-4 flex items-center gap-8 overflow-x-auto custom-scrollbar shadow-2xl transition-all">
+<div class="flex flex-col items-center gap-1.5 min-w-fit flex-shrink-0 cursor-pointer group/item">
+<div class="size-10 bg-primary/20 rounded-xl flex items-center justify-center text-primary border border-primary/30 group-hover/item:scale-110 transition-transform">
+<span class="material-symbols-outlined">home</span>
+</div>
+<span class="text-[9px] font-bold text-white/90 uppercase">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 min-w-fit flex-shrink-0 cursor-pointer group/item opacity-60 hover:opacity-100 transition-opacity">
+<div class="size-10 bg-white/5 rounded-xl flex items-center justify-center text-white/70 border border-white/10 group-hover/item:scale-110 transition-transform">
+<span class="material-symbols-outlined">explore</span>
+</div>
+<span class="text-[9px] font-bold text-white/70 uppercase">Explore</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 min-w-fit flex-shrink-0 cursor-pointer group/item opacity-60 hover:opacity-100 transition-opacity">
+<div class="size-10 bg-white/5 rounded-xl flex items-center justify-center text-white/70 border border-white/10 group-hover/item:scale-110 transition-transform">
+<span class="material-symbols-outlined">star</span>
+</div>
+<span class="text-[9px] font-bold text-white/70 uppercase">Saved</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 min-w-fit flex-shrink-0 cursor-pointer group/item opacity-60 hover:opacity-100 transition-opacity">
+<div class="size-10 bg-white/5 rounded-xl flex items-center justify-center text-white/70 border border-white/10 group-hover/item:scale-110 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<span class="text-[9px] font-bold text-white/70 uppercase">Alerts</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 min-w-fit flex-shrink-0 cursor-pointer group/item opacity-60 hover:opacity-100 transition-opacity">
+<div class="size-10 bg-white/5 rounded-xl flex items-center justify-center text-white/70 border border-white/10 group-hover/item:scale-110 transition-transform">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<span class="text-[9px] font-bold text-white/70 uppercase">Settings</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/20 rounded-full"></div>
+</div>
+<div class="mt-8 flex gap-8">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-sm">bolt</span>
+<span class="text-[11px] font-medium">Latency: 14ms</span>
+</div>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-[11px] font-medium">Sync: Active</span>
+</div>
+</div>
+</div>
+</section>
+<aside class="w-96 border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1216] flex flex-col">
+<div class="p-5 border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400">Embed Configuration</h3>
+<span class="text-[10px] font-bold px-2 py-0.5 bg-primary/10 text-primary rounded">LIVE CODE</span>
+</div>
+<p class="text-xs text-slate-500">Generated output for the active preset.</p>
+</div>
+<div class="flex-1 p-5 overflow-hidden flex flex-col">
+<div class="flex-1 bg-slate-900 rounded-xl border border-slate-800 p-4 font-mono text-[11px] overflow-y-auto custom-scrollbar relative">
+<div class="flex flex-col gap-1 text-blue-300">
+<span class="text-slate-500">&lt;!-- Mobile Optimized Preset --&gt;</span>
+<div><span class="text-pink-400">&lt;div</span> <span class="text-emerald-400">class</span>=<span class="text-yellow-200">"nav-container"</span><span class="text-pink-400">&gt;</span></div>
+<div class="pl-4"><span class="text-pink-400">&lt;nav</span> <span class="text-emerald-400">class</span>=<span class="text-yellow-200">"scroll-x"</span><span class="text-pink-400">&gt;</span></div>
+<div class="pl-8 text-slate-400">...[Rendering 5 Icons]...</div>
+<div class="pl-4"><span class="text-pink-400">&lt;/nav&gt;</span></div>
+<div><span class="text-pink-400">&lt;/div&gt;</span></div>
+</div>
+<button class="absolute top-3 right-3 p-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 transition-colors border border-slate-700">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+<div class="mt-4 space-y-3">
+<button class="w-full flex items-center justify-center gap-3 px-4 py-4 bg-primary text-white hover:bg-primary/90 transition-all rounded-xl text-sm font-bold shadow-xl shadow-primary/20">
+<span class="material-symbols-outlined">terminal</span>
+                    Generate Code
+                </button>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 py-2.5 bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+                        Export .JSON
+                    </button>
+<button class="flex items-center justify-center gap-2 py-2.5 bg-slate-100 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-[16px]">image</span>
+                        Preview IMG
+                    </button>
+</div>
+</div>
+</div>
+<div class="p-5 bg-primary/5 border-t border-primary/20">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">verified_user</span>
+<div>
+<p class="text-[11px] font-bold text-primary uppercase tracking-wider">Sync Integrity Engine</p>
+<p class="text-[11px] text-slate-500 leading-tight mt-1">
+                        Preset synchronization validates all properties before applying updates to the real-time preview canvas.
+                    </p>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<footer class="h-10 bg-white dark:bg-[#0f1216] border-t border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between text-[10px] text-slate-400 font-medium">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1.5"><span class="size-2 bg-accent rounded-full"></span> Live Sync Status: ACTIVE</span>
+<span class="flex items-center gap-1.5 opacity-50">Preset Engine: v2.5</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="hover:text-primary transition-colors" href="#">Sync Documentation</a>
+<a class="hover:text-primary transition-colors" href="#">Advanced Engine Settings</a>
+</div>
+</footer>
+
+</body></html>
